@@ -1,7 +1,9 @@
 # Motivation
 We're going to take our first steps at using a suite of new computer tools that will let you jump right into doing powerful data science. In this tutorial you can expect to learn how to:  
-- Load a terminal emulator, navigate the command line, and execute several core `bash` programs 
-- Open up an AWS EC2 instance to connect to a server online and execute code in the cloud  
+- Load a terminal emulator  
+- Navigate the command line with `cd`, `ls`, and `pwd` commands  
+- Create and delete files and directories with `mkdir` and `rm`  
+- Learn about help menus and adding arguments to program default settings   
 
 # Workflow  
 
@@ -102,7 +104,7 @@ Or more quickly, assuming you started from `/Users/devon/Documents/Chemistry/Uni
 cd
 ```
 
-**End of warning - you've been warned - now time to start typing again**  
+**End of warning - now time to start typing again!!**  
 
 Great, so that's how you move about. With that in mind, navigate to your `Documents` directory. Now we're going to learn one more `bash` program for the time being (all these commands like `cd`, `pwd` and `ls` are programs): `mkdir`. Any guess what that means? **M**a**k**e **dir**ectory - that is, we're going to make a folder.  
 
@@ -112,14 +114,74 @@ Here's a thing to try: open up the Explorer/Finder icon on your screen with your
 mkdir porevita2018
 ```  
 
-Notice how a new folder named **porevita2018** magically appeared? Well not magic - you told the computer to create a directory named that in that place - so the computer is just doing what it's told. And that's the whole point!  Great, so in summary, you've learned how to:  
+Notice how a new folder named **porevita2018** magically appeared? Well not magic - you told the computer to create a directory named that in that place - so the computer is just doing what it's told. And that's the whole point!  
+
+Great, so thus far, you've learned how to:  
 1. Load your terminal emulator with **Terminal** for Mac users, or **MobaXterm** for PC users.  
 2. Determine where your command prompt is active in your file path (ie. what directory your in) with `pwd`.  
 3. Change directories with `cd` and `cd ..`.  
 4. List the contents of a directory with `ls`.  
 5. Make new directories with `mkdir`.  
 
-Awesome. Now that we can move around the command line of our personal computers, we're going to apply these skills to move around a virtual machine connected online - we're going to start doing some cloud computing with Amazon.  
+Awesome. We're near the home stretch.  Let's add on a critical piece before we take a break from this computer business: _where do you go to get help_ in using these programs? Obviously the internet has information, but it can be tough to find exactly what information you need. Fortunately most programs are written with something of a **help menu** which can be accessed in one of two ways:  
+- `man`  
+- `--help`  
+You'd access how to use the `ls` program, for instance, by typing:  
+```
+ls --help
+```
+>(You'll generally use a `--help` command when your typing a Bash command, and a `man` command when it's not a Bash program, but of course this then necessitates the discussion of what Bash is. We don't have the time, but [this link](https://www.tldp.org/LDP/Bash-Beginners-Guide/html/Bash-Beginners-Guide.html) should get you started.
 
-## Part 4 - Amazon AWS  
+You'll notice there are lots of things that just printed on your screen, but ultimately there are just a few really significant things to take note of:  
 
+1. Just about every `man` or `--help` output will start with a usage statement; something like this:
+```
+Usage: gls [OPTION]... [FILE]...
+```
+
+What it's telling you is that if you want to use the program, do the following three things:
+- Type the name of the program (`ls` or `gls` in this case)  
+- Enter one or more options. With some programs there are many. In the case of the `ls` program, you'll see these options as being described in the help menu on the right hand side column, with the *argument* you'd use to specify that option on the left hand side.  
+- Specify a file you want to execute the command to.  
+
+2. Just about every program has **default** settings. Interestingly, the `ls` command doesn't demand a single file as default, rather, it specifies all files within the current directory by default. This is indicated on the second line of the help menu, right under the usage statement. Why does this matter? Because you should always know what the program is doing, and programs will by default take some actions provided you can execute a successful argument.  
+
+To make the above to points really clear, execute the following two commands in your newly created `porevita2018` directory:
+
+```
+touch file{01..03}.txt
+for i in file*; do echo $RANDOM >> $i; done
+touch file{01}.fastq
+touch file{01}.fa.gz
+```
+
+I just created five files. Let's use `ls` to see the names of those files: 
+
+```
+ls
+```
+
+Okay, so they're named "file01" and then either end with ".txt" or ".fastq" or ".gz" (we'll talk more about file suffixes later). What if I wanted to know when those files were created? The help menu within the `ls` program spells this out: use either the `-l` or `--full-time` arguments. So how would this be any different than what we typed above? Try it:  
+
+```
+ls -l
+```
+
+How is that different than:
+
+```
+ls --full-time
+```
+
+?? So what do you notice? Depending on what you enter after `ls`, you get a different output. That's how lots of programs are basically executed: you call the program (`ls`), specify the options you want in the program (the `-l` or `--full-time`), and specify which files you want the program to work on (though in this example, the entire directory is the default where the program is executed on).  
+
+Okay, last thing and we're done. How do you take a peek into those files? If you had a mouse you could just double click on the file in some folder and it would open up (hopefully)... without a mouse? We use another program, of course! I'll give you a hint - there are many different programs that could do the same thing. If I told you the name of a couple of programs, they should follow the same process as above: 
+1. type the name of the program  
+2. type the needed options  
+3. type the file (or directory) you want the program and arguments to apply to  
+
+So if, say `head` was the name of a program that might help in viewing files, what would you do?
+> hint1: if you're stuck, you could always try to look the `head` help menu... alternatively, you could try `man head`...
+> hint2: if you're really stuck, try avoiding any of the [OPTIONS] portion, and just to steps 1 and 3 listed above... specifically, type `head` and the name of the file you want to peek into...
+
+Great job! We'll be using these commands over and over again as we explore our sequence data this week.  
