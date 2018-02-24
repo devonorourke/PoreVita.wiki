@@ -3,6 +3,7 @@
 
 # Tasks
 [[Day-1]]  
+- [[DNA_extraction_protocol]]  
 
 [[Day-2]]  
 
