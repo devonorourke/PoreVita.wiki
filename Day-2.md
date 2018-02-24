@@ -21,7 +21,7 @@ iv. **denature proteins** -->
 v. **separate protein from nucleic acid(s)** -->  
 vi. **isolate DNA**
 
-We're going to follow a scaled-down version of [Josh Quick's protocol](https://www.protocols.io/view/ultra-long-read-sequencing-protocol-for-rad004-mrxc57n) (itself a modified version of a classic Sambrook protocol). The instructions for the procedure we're using [available here]().  
+We're going to follow a scaled-down version of [Josh Quick's protocol](https://www.protocols.io/view/ultra-long-read-sequencing-protocol-for-rad004-mrxc57n) (itself a modified version of a classic Sambrook protocol). The instructions for the procedure we're using [available here](https://github.com/devonorourke/PoreVita/wiki/DNA_extraction_protocol).  
 
 Because there are a few steps where samples are incubating, we'll jump into and out of this procedure and start up with the bioinformatic section of the class - part 2, below.  
 
