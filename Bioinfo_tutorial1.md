@@ -73,36 +73,53 @@ cd ..
 ```
 Notice how you're back to the parent directory of `Documents`? Just check with `pwd` and you'll notice that your full path should say something like `/Users/{your.name}`... note "your.name" is generic. Cool - so we can advance up or down one level with the `cd` function, but it turns out we can use the `cd` command to jump to whatever directory you want to, provided you enter the **full path** of the intended destination. 
 
-> Tiny example (you need not type this exactly); let's say I want to go to a folder that has the following path: `/Users/devon/Documents/Chemistry/Unit1`, and let's assume I started from `/Users/devon`. You might think the thing I'd need to do is:  
+**Warning - the next part is just an example - read through it until end of warning**  
+Tiny example (you need not type this exactly); let's say I want to go to a folder that has the following path: `/Users/devon/Documents/Chemistry/Unit1`, and let's assume I started from `/Users/devon`. You might think the thing I'd need to do is:  
 
-> ```
+```
 cd Documents
 cd Chemistry
 cd Unit1
 ```  
 
-> And, well, that would work, but that would be dumb if you knew where you were going. Instead, assuming you started in `/Users/devon`, you can get there in one step: 
+And, well, that would work, but that would be a tad wasteful if you knew where you were going. Instead, assuming you started in `/Users/devon`, you can get there in one step:  
+
 ```
 cd Documents/Chemistry/Unit1
 ```
-Interesting note - there's a sort of default "just get me home" command which will always take you back to whatever "home" your system has defined (by you if you want to): `cd`. In the default case that's `/Users/{your.name}`. So if you happened to be in a way, way out subdirectory (like `/Users/devon/Documents/Chemistry/Unit1`) you could navigate back the slow way:
+
+Interesting note - there's a sort of default "just get me home" command which will always take you back to whatever "home" your system has defined (by you if you want to): `cd`. In the default case that's `/Users/{your.name}`. So if you happened to be in a way, way out subdirectory (like `/Users/devon/Documents/Chemistry/Unit1`) you could navigate back the slow way:  
+
 ```
 cd ..
 cd ..
 cd ..
 ```
-Or more quickly, assuming you started from `/Users/devon/Documents/Chemistry/Unit1`, just type:
+
+Or more quickly, assuming you started from `/Users/devon/Documents/Chemistry/Unit1`, just type:  
+
 ```
 cd
 ```
 
+**End of warning - you've been warned - now time to start typing again**  
+
 Great, so that's how you move about. With that in mind, navigate to your `Documents` directory. Now we're going to learn one more `bash` program for the time being (all these commands like `cd`, `pwd` and `ls` are programs): `mkdir`. Any guess what that means? **M**a**k**e **dir**ectory - that is, we're going to make a folder.  
 
-Here's the thing to try: open up the Finder icon on your screen with your mouse and click on the `Documents` folder to open it. Move the `Terminal` window and Finder windows into positions next to each other so you can see both at once.  Now move back to `Terminal` and assuming your at the `../Documents` directory, type:
-```
-mkdir chem_lessons
-## you type that "_" symbol with holding down the "shift" button and then hitting the 'minus' symbol next to the 'zero' key
-```
-Notice how a new folder named "chem_lessons" magically appeared? Well not magic - you told the computer to create a directory named that in that place - so the computer is just doing what it's told. And that's the whole point!  
+Here's a thing to try: open up the Explorer/Finder icon on your screen with your mouse and click on the `Documents` folder to open it. Move the `Terminal` window and Finder windows into positions next to each other so you can see both at once.  Now move back to `Terminal` and assuming your at the `../Documents` directory, type:  
 
-# Are we there yet? Using Jupyter Notebook
+```
+mkdir porevita2018
+```  
+
+Notice how a new folder named **porevita2018** magically appeared? Well not magic - you told the computer to create a directory named that in that place - so the computer is just doing what it's told. And that's the whole point!  Great, so in summary, you've learned how to:  
+1. Load your terminal emulator with **Terminal** for Mac users, or **MobaXterm** for PC users.  
+2. Determine where your command prompt is active in your file path (ie. what directory your in) with `pwd`.  
+3. Change directories with `cd` and `cd ..`.  
+4. List the contents of a directory with `ls`.  
+5. Make new directories with `mkdir`.  
+
+Awesome. Now that we can move around the command line of our personal computers, we're going to apply these skills to move around a virtual machine connected online - we're going to start doing some cloud computing with Amazon.  
+
+## Part 4 - Amazon AWS  
+
