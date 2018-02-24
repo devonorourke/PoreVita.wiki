@@ -4,10 +4,10 @@
 # Tasks
 [[Day-1]]  
 
+- [[Bioinfo_tutorial1]]  
+
 [[Day-2]]  
 - [[DNA_extraction_protocol]]  
-
-- [[Bioinfo_tutorial1]]  
 
 [[Day-3]]  
 
