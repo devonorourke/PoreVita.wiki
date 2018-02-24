@@ -2,13 +2,20 @@
 [[Home]]
 
 # Tasks
-[[Day 1 - Let's get sequencing!]]  
+[[Day-1]]  
 
-[[Day 2 - ]]  
+[[Day-2]]  
 
-[[QC]]  
+[[Day-3]]  
+
+[[Day-4]]  
+
+[[Day-5]]  
 
 # Readings
-[[articles]]
+[[Articles]]
 
-# 
+# Presentations
+
+[[Presentations]]  
+ 
