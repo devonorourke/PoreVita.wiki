@@ -15,10 +15,9 @@
 
 [[Day-5]]  
 
+# Outcomes
+[[Presentations]]  
+
 # Readings
 [[Articles]]
-
-# Presentations
-
-[[Presentations]]  
  
