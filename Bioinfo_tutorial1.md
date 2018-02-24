@@ -151,8 +151,8 @@ To make the above to points really clear, execute the following two commands in 
 ```
 touch file{01..03}.txt
 for i in file*; do echo $RANDOM >> $i; done
-touch file{01}.fastq
-touch file{01}.fa.gz
+touch file.fastq
+touch file.fa.gz
 ```
 
 I just created five files. Let's use `ls` to see the names of those files: 
