@@ -8,6 +8,8 @@ Starting up an AWS EC2 instance
 Installing and updating
 - installing and updating basics with sudo (list of installs? make sure zlib is there with https://askubuntu.com/questions/508934/how-to-install-libpng-and-zlib) ...  
 - adding mock fastq file with wget  
+
+Off an running
 - looking at structure of file type with head/tail,less, more  
 - counting number of lines with grep or wc  
 - other fun fastq commands? couple of one liners here: https://github.com/stephenturner/oneliners (look at mean length output)  
