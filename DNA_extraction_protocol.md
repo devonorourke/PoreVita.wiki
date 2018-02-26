@@ -10,7 +10,7 @@ We're going to collect our sample and split crack open all the cells.
 
 **How do I do it?**  
 1. Couldn't be easier - obtain a 15 mL Falcon tube and generate ~ 1mL of spit. Please cap the tube, then clean the outside of the tube with some ethanol.
-2. Add 5 mL of TLB (lysis buffer) and vortex at full speed for 5 seconds.  
+2. Add 3 mL of TLB (lysis buffer) and vortex at full speed for 5 seconds.  
 3. Incubate for 30 minutes at 37 C. Invert occasionally to ensure thorough mixing of solution and cell contents.   
 > What's in this lysis buffer? 
 - 100 mM NaCl (helps regulate osmolarity of solution)  
@@ -18,7 +18,7 @@ We're going to collect our sample and split crack open all the cells.
 - 25 mM EDTA, pH 8.0 (helps prevent DNAses from chopping the DNA to bits)  
 - 0.5% (w/v) SDS (anionic detergent splits helps crack apart the cell membrane)  
 - 20 µg/ml Qiagen RNase A (degrades the RNA, the nucleic acid we don't want in this case)  
-4. Add 50 uL of Proteinase-K and vortex for 5 seconds at maximum speed.  
+4. Add 30 uL of Proteinase-K and vortex for 5 seconds at maximum speed.  
 5. Incubate for 30 minutes at 50 C. Rotate end over end occasionally to ensure thorough mixing of lysate.  
 
 ## Part 2 - Macromolecule separation
