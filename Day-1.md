@@ -19,15 +19,15 @@ Library prep and flow cell loading will require:
 - thawing SQB, LLB, FLB, FLT on ice  
 - removing ~ 3 uL of buffer from flow cell to get rid of air bubble  
 - vortex FLB; flick FLT... spin... mix by pipetting... add 30 uL thawed and mixed FLT to FLB  
-- adding 800 uL of FLT+FLB mix to priming port (valve closed)... set timer for 5 minutes  
+- open PrimingPort valve, adding 800 uL of FLT+FLB mix to priming port (SpotOn valve closed)... set timer for 5 minutes  
 - vortex SQB and LLB, spin, mix by pipetting, 
 - aliquoting 30 uL SQB to LowBind Eppy tube  
 - add 25.5 uL LLB to LowBind Eppy tube  
 - add 4.5 uL NFW  
 - add 11 uL library  
 - mix by pipetting  
-- open priming port valve and add 200 uL of FLT+FLB mix  
-- open SpotOn port ... mix by pipetting the total library ... add library drop wise to SpotOn  
+- keep priming port valve open, open SpotOn port and add 200 uL of FLT+FLB mix _to PrimingPort_  
+- mix by pipetting the total library ... add library drop wise to SpotOn  
 - close SpotOn port, close valve
 - start MinKnow scripts  
 - start EPI2ME scripts  
