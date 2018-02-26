@@ -1,4 +1,7 @@
-# Objectives
+# QOTD 
+_What do scientists do with molecular and computational tools?_  
+
+# Agenda
 
 1. Generate list of **goals** and **questions** for the week.  
 2. Finish library prep, then prime and load library on flow cell; start sequencing 16-S library.  
