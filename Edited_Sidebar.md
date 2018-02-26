@@ -8,6 +8,7 @@
 
 [[Day-2]]  
 - [[DNA_extraction_protocol]]  
+- [[comp_tut2]]  
 
 [[Day-3]]  
 
