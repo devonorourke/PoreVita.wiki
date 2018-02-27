@@ -34,7 +34,7 @@ Cells have been split open and their various macromolecules are now moving freel
 `Warning - the next step requires very careful pipetting`  
 
 10. Transfer _only_ the aqueous phase (top, colorless layer) into a new microfuge tube.  
-11. Add 250 uL phenol and 250 uL chloroform:isoamyl alcohol mixture to the tube containing aqueous layer transferred from **Step 10**.  
+11. Add 500 uL phenol and chloroform:isoamyl alcohol mixture to the tube containing aqueous layer transferred from **Step 10**.  
 12. Invert tube occasionally for 5 minutes.  
 13. Spin tube for 10 minutes at 4500 x g.  
 
