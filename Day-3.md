@@ -25,3 +25,6 @@ The primers used to amplify the 16-S gene are those developed by the [Earth Micr
 > hold at 4 °C  
 
 Once complete, PCR products will be visualized on a gel the next day. Expect an amplicon size of 390 bp.  
+
+## Data file type explanation
+[click here](http://molb7621.github.io/workshop/Miscellaneous/data.html)
