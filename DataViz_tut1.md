@@ -14,12 +14,19 @@ _Thus we're going to install 2 things: **R** and **RStudio**. All of our work - 
 
 **Step-2** Select the appropriate R software
 - Within that first text box (titled `Download and Install R`) select the R software appropriate for your operating system. For example, if you have an Apple machine, select `Download R for (Mac) OS X`. The following instructions depend on which path you choose: PC or Mac...
-> If Mac user: This will bring you to a new page, which contains a list of _versions_ of the software. Software gets continuously updated, and we'll select the most recent version. Under the `Files:` header, select `R-3.4.3.pkg`. This will install the disk image file; proceed with installing the software as is typical for most Mac applications. 
+> If Mac user: This will bring you to a new page, which contains a list of _versions_ of the software. Software gets continuously updated, and we'll select the most recent version. Under the `Files:` header, select `R-3.4.3.pkg`. This will install the disk image file; proceed with installing the software as is typical for most Mac applications.  
 > If PC user: You'll have to work a bit harder. Click the `Install R for the first time` link [here](http://lib.stat.cmu.edu/R/CRAN/bin/windows/base/), then on the new page click on the `Download R 3.4.3 for Windows` link. Proceed with install requests as is typical of other Windows software. 
 
+## R-Studio
+Installing R-studio requires you to navigate to their _Downloads_ page - [click here](https://www.rstudio.com/products/rstudio/download/). Scroll down on that page until you see a header for `Installers for Supported Platforms`; there will be a list of files for you to choose from, and the item to select depends on your operating system. Make sure you're selecting from the items immediately under that header; the **Mac** file should end in `.dmg` and the **Windows** file should end in `.exe`. If you've downloaded something that ends in `.gz` or `.zip`, you've downloaded the incorrect file (you've incorrectly gone under the `Zip/Tarballs` header; look up to the files under the `Installers for Supported Platforms` header).  
+
+Open up that `.dmg` (Mac) or `.exe` (Windows) file and proceed with installation as usual; install using suggested (default) directories unless you know what you're doing (ie. know how to undo what you're doing...).  
+
+> You may have issues with installing RStudio if you have an operating system that is a bit older. That's okay - you just need to download the version of RStudio that fits. The specific version of RStudio to run depends on the specific version of your operating system - [see this list](https://support.rstudio.com/hc/en-us/articles/206569407-Older-Versions-of-RStudio) for the archived RStudio versions (but note this won't explain which one fits your computer's operating system. You can generally figure out which software version is a match for your operating system when you download R itself (not RStudio) - the version of R you download will typically mention something about the operating system it is supported by.  
 
 # Opening up R-studio
 
+Once you've downloaded R and RStudio, you'll only need to open RStudio directly (from wherever you installed it; you can typically find it in your `Spotlight` icon (Mac) or `Start` taskbar (Windows)). 
 
 ## Code:
 ```
