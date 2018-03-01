@@ -45,4 +45,4 @@ _Gel visualization_
 
 # Data processing with R  
 
-We're going to install a couple of software programs to do our subsequent data visualizations. See [DataViz_tut1]() for the instructions on software installation and subsequent analyses. 
+We're going to install a couple of software programs to do our subsequent data visualizations. See [DataViz_tut1](https://github.com/devonorourke/PoreVita/wiki/DataViz_tut1) for the instructions on software installation and subsequent analyses. 
