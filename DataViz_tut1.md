@@ -64,6 +64,39 @@ You should see that in the **R Console** window we have packages that are gettin
 What were those new libraries you just installed? `data.table` is a library that does a lot of powerful stuff, but one convenient thing it can do is let you effortlessly import files from websites (rather than just from directories within your computer). That's great for us because I have a nice and tidy data set for you to access - it's a data set that contains all the taxonomic information assigned to each one of the bacterial species detected from the flowcell as well as all the associated metadata (location, dog breed, area of dog swabbed, etc.). If you're curious how I got from raw sequence data to this little spread-sheet looking dataset, see the **Supplementary code** section at the end of this tutorial. So let's get that dataset! Copy and paste this command into your **Code Editor** window, then execute the commmand:  
 
 ```
+alldata <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/alldata.txt')
+```
+
+Did it work? You should see a couple of things happen: 
+- A new tab should appear in the top of your **Code Editor** window (this is the new `data.frame` (for the time being, think of it as R's name for a spreadsheet) which contains all the information you'll need for your plots)
+- A new item should appear in the **Workspace and History** window (top right of RStudio) which lists this data.frame, named `alldata`.  
+> Hint: if you close that tab in your **Code Editor** window, you can always open it back up by clicking on the name of the object in the **Workspace and History** window.  
+
+Check out the data.frame - what kind of information is in it? You can scroll up and down in that window just like in any old spreadsheet. However, you can't type in any of the cells. You'd have to manipulate the information in the data.frame by entering information into the **Code Editor** (or **R Console**) first. That's a big difference between using something like Microsoft Excel or Google Sheets - you don't edit R objects by clicking _on them_; you edit R objects by typing specific commands _to them_. Don't worry - you won't have to edit anything this time!  
+
+Now we want to use that second library you installed initially - we want to use the `ggplot2` library to make really impressive visualizations. `ggplot` is a massively useful set of tools, which you can start to [read about here](http://ggplot2.tidyverse.org/). We're going to next execute some code that will produce an image by selecting some parts of our data.frame (the `alldata` object; that spread-sheet looking thing...) and plotting those bits of data in whatever fashion we tell it. Let's start really easy:  
+
+```
+bp <- ggplot(alldata, aes(dogID))
+bp + geom_bar(aes(fill = Phylum))
+```
+
+What pops up? Hopefully you see an image (aka a _plot_) in the bottom right window - your **Plots and files** window. Does it look something like this?  
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/phylaplot_basic.png)  
+
+Great. What's really awesome about making plots with `ggplot` (and really with scripting a process in general) is that you can tweak what seems like a fairly short few lines and immediately generate a different plot. Let's try to tweak just one word (`Phylum`) from the above code and see how the plot compares:  
+
+```
+bp <- ggplot(alldata, aes(dogID))
+bp + geom_bar(aes(fill = Order))
+```
+
+Any different? What changed?  
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/orderplot_basic.png)  
+
+We know all we changed was one word (`Phylum` was substituted with `Order`)... the legend title would give it away if there weren't so many different taxonomic Order's in our legend key (the legend title got pushed off screen in the screen-grab I made above). But that's it - switching up the `fill = Phylum` with `fill = Order` part of our code produces an entirely different analysis based on that taxonomic level you want. What other things could you switch up with just this variable? Anything! In the context of this type of plot, you could look quickly at the `Kingdom`, or `Phylum`, `Class`, `Order`, `Family`, `Genus`, or `Species` levels. All you'd need to do is swap that single word. Pretty neat.  
 
 
 
@@ -77,7 +110,6 @@ However, rather than having you type code from scratch, we're going to import a 
 
 ## From MinION raw sequence data to demultiplexed .fastq files:
 ```
-
 ```
 
 ## Assigning taxonomic identity via SINTAX:  
