@@ -19,3 +19,72 @@ _Thus we're going to install 2 things: **R** and **RStudio**. All of our work - 
 
 
 # Opening up R-studio
+
+
+## Code:
+```
+# install packages
+install.packages("data.table")
+install.package("tidyr")
+install.packages("stringr")
+install.packages("ggplot2")
+
+# load libraries
+library(data.table)
+library(tidyr)
+library(stringr)
+library(ggplot2)
+
+# load data
+setwd("~/Desktop/porevita/")
+allsintax.df <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/sintax_output.txt', header = F)
+colnames(allsintax.df) <- c('barcodeID', 'allTaxInfo','strand', 'filtTaxInfo')
+allsintax.df$strand <- NULL
+allsintax.df$phinchID <- allsintax.df$barcodeID
+allsintax.df$phinchID <- gsub(".*=","",allsintax.df$phinchID)
+
+meta.df <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/sample_metadata.csv')  
+
+# merge data
+alldata.txt <- merge(allsintax.df, meta.df)
+
+# parse data.frame `alldata.txt`
+alldat.df <- alldata.txt
+alldat.df$barcodeID <- NULL
+alldat.df$allTaxInfo <- NULL
+
+# split taxonomy data into separate columns
+alldat.df <- separate(data = alldat.df, col = filtTaxInfo, into = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = ",")
+
+# edit columns to remove taxa prefix from Sintax output
+alldat.df$Kingdom <- str_sub(alldat.df$Kingdom, 3)
+alldat.df$Phylum <- str_sub(alldat.df$Phylum, 3)
+alldat.df$Class <- str_sub(alldat.df$Class, 3)
+alldat.df$Order <- str_sub(alldat.df$Order, 3)
+alldat.df$Family <- str_sub(alldat.df$Family, 3)
+alldat.df$Genus <- str_sub(alldat.df$Genus, 3)
+alldat.df$Species <- str_sub(alldat.df$Species, 3)
+
+# remove quotes around various taxons
+alldat.df <- as.data.frame(sapply(alldat.df, function(x) gsub("\"", "", x)))
+
+## Plots!
+## for reference with ggplot, start here: http://ggplot2.tidyverse.org/reference/geom_bar.html
+# barplots:
+# 1. fill level == taxonomic level
+# 2. x-axis == metadata of choice (breed, dogID, TissueType, etc.)
+# 3. y-axis == counts
+
+#.. introduce faceting?
+
+## token example:
+bp <- ggplot(alldat.df, aes(dogID))
+bp + geom_bar(aes(fill = Phylum))
+
+
+## bubble plots? ... see: https://www.r-graph-gallery.com/308-interactive-circle-packing/
+# libraries
+library(packcircles)
+library(viridis)
+library(ggiraph)
+```
