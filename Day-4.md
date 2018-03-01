@@ -38,4 +38,9 @@ _Load the sample in the gel in the tank with the buffer_
 > Add your samples into the wells, one sample per well. Be sure to make note of which samples go in each well. I generally add 8 samples in sequence; after the 8th sample I'll add another ladder as this helps when zooming in on samples for photographs later.  
 
 _Run the gel_  
-> You can either apply a constant current or constant voltage to the gel; we generally apply a constant voltage of 100 V for 1% gels like these. The specific voltage applied depends on the length of fragments you're separating, the length of the gel you've poured, as well as the buffer you've used - [see guidelines here](https://www.thermofisher.com/content/dam/LifeTech/global/brands/Documents/1114/general-recommendations-dna-electrophoresis.pdf) for more information. 
+> You can either apply a constant current or constant voltage to the gel; we generally apply a constant voltage of 100 V for 1% gels like these. The specific voltage applied depends on the length of fragments you're separating, the length of the gel you've poured, as well as the buffer you've used - [see guidelines here](https://www.thermofisher.com/content/dam/LifeTech/global/brands/Documents/1114/general-recommendations-dna-electrophoresis.pdf) for more information. We'll set up our gel to run for 45 minutes at 100 V, but periodically check that leading dye front to ensure we don't run our samples off the gel!  
+
+_Gel visualization_  
+> Because we used GelRed to stain our DNA we're going to use a UV light to illuminate our DNA. Carefully transfer the gel out of the gel tank, and carefully remove the gel from the gel tray you made the mold in and place it on the transilluminator (or whatever device is applying the UV light). Once the UV light is on, record your photograph. If you aren't using an illuminator device with a door that blocks out all UV light ensure you are wearing appropriate PPE and use all relevant safeguards to protect yourself from the UV radiation.  
+
+# Data processing with R  
