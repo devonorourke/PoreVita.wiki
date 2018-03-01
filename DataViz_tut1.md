@@ -107,12 +107,25 @@ bp + geom_bar(aes(fill = Phylum))
 
 ![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/phyla_tissuetype.png)  
 
-So what happens here? We've gone back to specifying `fill = Phylum`, so we know that our legend will look a lot like our first graph (in fact, the second line of the above code is identical to the second line of code used to make the first plot). What's different is the first line of code... we've substituted `aes(dogID)` with `aes(TissueType`. What changed as a result of that switch? The x-axis variable. Now, rather than investigating how my different bacteria (at the Phylum taxonomic level) we detect _per dog_, we're asking a fundamentally different question: how do the kinds of bacteria we see differ based on the _area where the swab was applied_: the dog's mouth, the gums, etc. Importantly, this can lump multiple dogs together, and in our small study we don't have a balanced design (we don't have equal number of samples that fit into each bin of our x-axis). Nevertheless, it shows the power of using this scripting style to generate plots. You've again just replaced a single word, yet generated a totally different analysis.  
+So what happens here? We've gone back to specifying `fill = Phylum`, so we know that our legend will look a lot like our first graph (in fact, the second line of the above code is identical to the second line of code used to make the first plot). What's different is the first line of code... we've substituted `aes(dogID)` with `aes(TissueType`. What changed as a result of that switch? The x-axis variable. Now, rather than investigating how my different bacteria (at the Phylum taxonomic level) we detect _per dog_, we're asking a fundamentally different question: how do the kinds of bacteria we see differ based on the _area where the swab was applied_: the dog's mouth, the gums, etc. Importantly, this can lump multiple dogs together, and in our small study we don't have a balanced design (we don't have equal number of samples that fit into each bin of our x-axis). Nevertheless, it shows the power of using this scripting style to generate plots. You've again just replaced a single word, yet generated a totally different analysis. What other kinds of words could you replace within that `aes()` argument? Any of your metadata! Substitute in any of the following terms (copy and paste from the list below): 
+- `Location` 
+- `Breed` 
+- `StudentName` 
+- `barcodeID` 
+- `TissueType` 
 
-However, rather than having you type code from scratch, we're going to import a script that is already completed (somewhat) for you. Opening up a file that contains R code is just as easy as opening up a new R script. To do that again depends on if you have a Mac or PC, and again can be done using your mouse or your keyboard:  
-- Keyboard:  
+Great - last thing to point out is that we can not only rapidly generate different kinds of analyses based on the parts of our dataset we define, but we can generate entirely different looking plots with just a minor modification or two. Here's an example that looks really familiar in code, but really different in output:  
 
+```
+bp <- ggplot(alldata, aes(TissueType))
+bp + geom_bar(aes(fill = Phylum)) + coord_polar("x", start=0)
+```
 
+![]()
+
+It's exactly the same code as the previous example, but divides up the data into a pie-chart style rather than a bar chart. This goes to show that you can use _**and view**_ the same data in different ways, and some are perhaps much less effective than others.  
+
+With that in mind, I've completed a series of templates for you to explore on a final wiki page - [Day-5](). Click on that link and feel free to manipulate the code as you see fit using the lessons above as your guide. The great thing with coding (in this context) is you can make as many mistakes as you like and you won't ruin your experiment. The tough thing with coding is you learn best by making mistakes, which is really frustrating at first. The following figures are accompanied by their corresponding code blocks. You can manipulate the code and compare to the graphic to see what changes to give you a sense of what each part of that code is doing. Have fun and happy coding! Thanks for a great week of class!!    
 
 
 # Supplementary Code: 
