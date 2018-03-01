@@ -98,7 +98,16 @@ Any different? What changed?
 
 We know all we changed was one word (`Phylum` was substituted with `Order`)... the legend title would give it away if there weren't so many different taxonomic Order's in our legend key (the legend title got pushed off screen in the screen-grab I made above). But that's it - switching up the `fill = Phylum` with `fill = Order` part of our code produces an entirely different analysis based on that taxonomic level you want. What other things could you switch up with just this variable? Anything! In the context of this type of plot, you could look quickly at the `Kingdom`, or `Phylum`, `Class`, `Order`, `Family`, `Genus`, or `Species` levels. All you'd need to do is swap that single word. Pretty neat.  
 
+You'll notice that the only thing that did change in terms of the variables we were investigating was the legend. We don't actually change our X-axis variable (the dog name) or the Y-axis variable (the number of times that taxonomic order is detected, per dog). You could do that just as easily though. Let's see what happens if we modify the code as follows:  
 
+```
+bp <- ggplot(alldata, aes(TissueType))
+bp + geom_bar(aes(fill = Phylum))
+```
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/phyla_tissuetype.png)  
+
+So what happens here? We've gone back to specifying `fill = Phylum`, so we know that our legend will look a lot like our first graph (in fact, the second line of the above code is identical to the second line of code used to make the first plot). What's different is the first line of code... we've substituted `aes(dogID)` with `aes(TissueType`. What changed as a result of that switch? The x-axis variable. Now, rather than investigating how my different bacteria (at the Phylum taxonomic level) we detect _per dog_, we're asking a fundamentally different question: how do the kinds of bacteria we see differ based on the _area where the swab was applied_: the dog's mouth, the gums, etc. Importantly, this can lump multiple dogs together, and in our small study we don't have a balanced design (we don't have equal number of samples that fit into each bin of our x-axis). Nevertheless, it shows the power of using this scripting style to generate plots. You've again just replaced a single word, yet generated a totally different analysis.  
 
 However, rather than having you type code from scratch, we're going to import a script that is already completed (somewhat) for you. Opening up a file that contains R code is just as easy as opening up a new R script. To do that again depends on if you have a Mac or PC, and again can be done using your mouse or your keyboard:  
 - Keyboard:  
