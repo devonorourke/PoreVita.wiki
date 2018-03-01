@@ -44,3 +44,5 @@ _Gel visualization_
 > Because we used GelRed to stain our DNA we're going to use a UV light to illuminate our DNA. Carefully transfer the gel out of the gel tank, and carefully remove the gel from the gel tray you made the mold in and place it on the transilluminator (or whatever device is applying the UV light). Once the UV light is on, record your photograph. If you aren't using an illuminator device with a door that blocks out all UV light ensure you are wearing appropriate PPE and use all relevant safeguards to protect yourself from the UV radiation.  
 
 # Data processing with R  
+
+We're going to install a couple of software programs to do our subsequent data visualizations. See [DataViz_tut1]() for the instructions on software installation and subsequent analyses. 
