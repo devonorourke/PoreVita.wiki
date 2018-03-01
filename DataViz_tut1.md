@@ -121,7 +121,7 @@ bp <- ggplot(alldata, aes(TissueType))
 bp + geom_bar(aes(fill = Phylum)) + coord_polar("x", start=0)
 ```
 
-![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/piephyla_tissue.png)  
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/pie_phyla.png)  
 
 It's exactly the same code as the previous example, but divides up the data into a pie-chart style rather than a bar chart. This goes to show that you can use _**and view**_ the same data in different ways, and some are perhaps much less effective than others.  
 
