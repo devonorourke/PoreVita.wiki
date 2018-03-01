@@ -121,11 +121,11 @@ bp <- ggplot(alldata, aes(TissueType))
 bp + geom_bar(aes(fill = Phylum)) + coord_polar("x", start=0)
 ```
 
-![]()
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/piephyla_tissue.png)  
 
 It's exactly the same code as the previous example, but divides up the data into a pie-chart style rather than a bar chart. This goes to show that you can use _**and view**_ the same data in different ways, and some are perhaps much less effective than others.  
 
-With that in mind, I've completed a series of templates for you to explore on a final wiki page - [Day-5](). Click on that link and feel free to manipulate the code as you see fit using the lessons above as your guide. The great thing with coding (in this context) is you can make as many mistakes as you like and you won't ruin your experiment. The tough thing with coding is you learn best by making mistakes, which is really frustrating at first. The following figures are accompanied by their corresponding code blocks. You can manipulate the code and compare to the graphic to see what changes to give you a sense of what each part of that code is doing. Have fun and happy coding! Thanks for a great week of class!!    
+With that in mind, I've completed a series of templates for you to explore on a final wiki page - [Day-5](https://github.com/devonorourke/PoreVita/wiki/Day-5). Click on that link and feel free to manipulate the code as you see fit using the lessons above as your guide. The great thing with coding (in this context) is you can make as many mistakes as you like and you won't ruin your experiment. The tough thing with coding is you learn best by making mistakes, which is really frustrating at first. The following figures are accompanied by their corresponding code blocks. You can manipulate the code and compare to the graphic to see what changes to give you a sense of what each part of that code is doing. Have fun and happy coding! Thanks for a great week of class!!    
 
 
 # Supplementary Code: 
