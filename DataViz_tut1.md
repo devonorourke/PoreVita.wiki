@@ -36,7 +36,7 @@ RStudio by default opens up 3 window panes. As you can see from the image below,
 
 ![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/rstudio.windowpanes.png)
 
-What you want to do is open up that one missing window pane - **1 - Code Editor** - and you can do just that a number of ways:  
+What you want to do is open up that one missing window pane - **1 - Code Editor**- and you can do just that a number of ways:  
 - With your mouse: click **File**  -->  **New File** --> **R Script**  
 - Also with your mouse, just find the icon that looks like a document with a green plus sign (it's the most top-left icon on the entire RStudio window)  
 - With your keyboard (fastest): differs for Mac vs. PC...  
@@ -48,14 +48,10 @@ If you've successfully opened up a **Code Editor** window congrats! This is wher
 ```
 # install packages
 install.packages("data.table")
-install.package("tidyr")
-install.packages("stringr")
 install.packages("ggplot2")
 
 # load libraries
 library(data.table)
-library(tidyr)
-library(stringr)
 library(ggplot2)
 ```
 
@@ -65,48 +61,58 @@ Now use your mouse and highlight the entire block of code you just pasted in you
 
 You should see that in the **R Console** window we have packages that are getting installed. Why are we doing this? Think of R and RStudio as a massive warehouse of books - it comes pre-packaged with lots of information to do certain tasks, but every once in a while a brilliant scientist might create a new think that is really useful but wasn't installed in your R/RStudio programs. These additional installation _things_ are called 'libraries' or `packages`; they're programs that work within the R environment to do one or many specific tasks. So to add to the analogy at the beginning, your R warehouse is getting bigger because you're adding new and interesting books (`libraries`/`packages`) that can do things your default installation didn't have.  
 
+What were those new libraries you just installed? `data.table` is a library that does a lot of powerful stuff, but one convenient thing it can do is let you effortlessly import files from websites (rather than just from directories within your computer). That's great for us because I have a nice and tidy data set for you to access - it's a data set that contains all the taxonomic information assigned to each one of the bacterial species detected from the flowcell as well as all the associated metadata (location, dog breed, area of dog swabbed, etc.). If you're curious how I got from raw sequence data to this little spread-sheet looking dataset, see the **Supplementary code** section at the end of this tutorial. So let's get that dataset! Copy and paste this command into your **Code Editor** window, then execute the commmand:  
+
+```
+
+
 
 However, rather than having you type code from scratch, we're going to import a script that is already completed (somewhat) for you. Opening up a file that contains R code is just as easy as opening up a new R script. To do that again depends on if you have a Mac or PC, and again can be done using your mouse or your keyboard:  
 - Keyboard:  
 
 
-, I want you to go to [this link] and copy and paste the code contained in that file. 
 
-# Scripts 
-## Code:
+
+# Supplementary Code: 
+
+## From MinION raw sequence data to demultiplexed .fastq files:
+```
+
+```
+
+## Assigning taxonomic identity via SINTAX:  
+```
+```
+
+## From SINTAX tabbed output to R data-frame:  
 ```
 # install packages
 install.packages("data.table")
 install.package("tidyr")
 install.packages("stringr")
-install.packages("ggplot2")
 
 # load libraries
 library(data.table)
 library(tidyr)
 library(stringr)
-library(ggplot2)
 
-# load data
-setwd("~/Desktop/porevita/")
-allsintax.df <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/sintax_output.txt', header = F)
+# load data sets from Github
+allsintax.df <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/sintax_output.txt', header = F)  # output from SINTAX
+meta.df <- fread('/Users/do/Documents/PoreVita2018/sample_metadata.csv')  ## Add Metadata info from Google Doc
+
+# data wrangling:
 colnames(allsintax.df) <- c('barcodeID', 'allTaxInfo','strand', 'filtTaxInfo')
 allsintax.df$strand <- NULL
-allsintax.df$phinchID <- allsintax.df$barcodeID
-allsintax.df$phinchID <- gsub(".*=","",allsintax.df$phinchID)
+allsintax.df$phinchID <- allsintax.df$barcodeID   ## used to merge with `meta.df` column 
+allsintax.df$phinchID <- gsub(".*=","",allsintax.df$phinchID)   ## reformats string to delete everything up to and including equal symbol
 
-meta.df <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master/data/sample_metadata.csv')  
+alldat.df <- merge(allsintax.df, meta.df)   ## merge metadata with SINTAX taxonomy data
 
-# merge data
-alldata.txt <- merge(allsintax.df, meta.df)
-
-# parse data.frame `alldata.txt`
-alldat.df <- alldata.txt
 alldat.df$barcodeID <- NULL
 alldat.df$allTaxInfo <- NULL
+alldat.df <- separate(data = alldat.df, col = filtTaxInfo, into = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = ",")  ## split taxonomy data into separate columns
 
-# split taxonomy data into separate columns
-alldat.df <- separate(data = alldat.df, col = filtTaxInfo, into = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = ",")
+rm(meta.df, allsintax.df) ## cleanup
 
 # edit columns to remove taxa prefix from Sintax output
 alldat.df$Kingdom <- str_sub(alldat.df$Kingdom, 3)
@@ -119,24 +125,4 @@ alldat.df$Species <- str_sub(alldat.df$Species, 3)
 
 # remove quotes around various taxons
 alldat.df <- as.data.frame(sapply(alldat.df, function(x) gsub("\"", "", x)))
-
-## Plots!
-## for reference with ggplot, start here: http://ggplot2.tidyverse.org/reference/geom_bar.html
-# barplots:
-# 1. fill level == taxonomic level
-# 2. x-axis == metadata of choice (breed, dogID, TissueType, etc.)
-# 3. y-axis == counts
-
-#.. introduce faceting?
-
-## token example:
-bp <- ggplot(alldat.df, aes(dogID))
-bp + geom_bar(aes(fill = Phylum))
-
-
-## bubble plots? ... see: https://www.r-graph-gallery.com/308-interactive-circle-packing/
-# libraries
-library(packcircles)
-library(viridis)
-library(ggiraph)
 ```
