@@ -57,6 +57,8 @@ bp + geom_bar(aes(fill = Family),colour="black") +
 
 Treemaps are similar to pie charts in that the area of the object is divided by some quantity. In the case of our dataset, the number of observations of a particular taxonomic level is what's being counted, so the more of that kind of taxonomic level, the larger the area that is represented in the plot. Unlike pie charts, you can next levels of taxonomy and scale those boxes accordingly; thus you can represent and compare multiple levels of taxonomy in a single chart. See [this link](https://cran.r-project.org/web/packages/treemap/treemap.pdf) for the package used to generate the following plot.  
 
+This kind of data visualization can be really useful when you have nested data like our taxonomic dataset here. To produce the following plot you'll need to install another package called `treemap`. The basic syntax of the following argument that you'll be able to manipulate right away is the number of (taxonmic) levels you want to nest - in the example code and plot below we are just using two levels (`Phylum` and `Family`), but you could substitute those to be some other pair (say `Class` and `Genus`); what's really crazy is you can nest as many levels as you want - you could go totally crazy and change the following code to say  `index=c("Phylum","Class","Order","Family","Genus","Species")` and it would produce nested boxes at all taxonomic levels where variation in our dataset exist. It'd be a big mess though! Finally, you'll notice we're actually modifying our underlying data.frame object `alldata` too. The reason for this is that the program needs to keep track of some quantitative data, so we're just appending a "count" of `1` to scale the boxes size equal to the number of observations at each taxonomic level.  
+
 ```
 install.packages("treemap")    ## run this just once
 library(treemap)
@@ -64,9 +66,10 @@ library(treemap)
 alldata$counts <- 1   # add quantity for Treemap to count
 
 treemap(alldata,
-        index=c("Phylum","Class"),
+        index=c("Phylum","Family"),
         vSize="counts",
-        type="index")   
+        type="index",
+        palette = tol21rainbow)  
 ```
 
 ## 
