@@ -96,8 +96,25 @@ A few points about the above code:
 What if you wanted to show a bunch of individual plots all at once. Similar to the plot above where we showed just the data for one dog, but perhaps you want to show how the donuts contents differ between dogs? It would basically be doing the barplot from the very first example, but in donut form. We can do it using a term called `facet` within ggplot - here's how:  
 
 ```
-s
+ggplot(alldata, aes(x = dogID, y = counts, fill=Phylum))+
+  geom_bar(stat="identity") +
+  facet_wrap(~ dogID, ncol = 4) +
+  coord_polar(theta = "y") +
+  labs(fill="taxonomic Phyla",
+       title = "Proportion of Phyla observed \nfor sample") +
+  theme(axis.ticks=element_blank(),
+        axis.text=element_blank(),
+        axis.title=element_blank(),
+        panel.grid=element_blank(),
+        panel.border=element_blank(),
+        axis.title.x=element_blank(),
+        axis.title.y=element_blank(),
+        )
 ```
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/donut_allDogs.png)
+
+I'd argue this isn't a particularly informative plot. The bar plot is much simpler and depicts the data in a fashion that is much more comparable between samples (dogs in this case). Again, not all plots are equally useful!  
 
 ---
 
