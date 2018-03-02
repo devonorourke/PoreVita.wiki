@@ -15,7 +15,11 @@ alldata <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master
 
 Pots below are accompanied by code used to generate them. Happy coding!  
 
-## DogBreed Plot
+## Dog Breed by Taxonomic Class
+```
+bp <- ggplot(alldata, aes(Dog))
+bp + geom_bar(aes(fill = Phylum))
+```
 
 ## TissueType Plot
 
