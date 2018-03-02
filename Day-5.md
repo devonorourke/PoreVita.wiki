@@ -25,6 +25,8 @@ bp + geom_bar(aes(fill = Phylum))
 
 ## Treemap
 
+Treemaps are similar to pie charts in that the area of the object is divided by some quantity. In the case of our dataset, the number of observations of a particular taxonomic level is what's being counted, so the more of that kind of taxonomic level, the larger the area that is represented in the plot. Unlike pie charts, you can next levels of taxonomy and scale those boxes accordingly; thus you can represent and compare multiple levels of taxonomy in a single chart. See [this link](https://cran.r-project.org/web/packages/treemap/treemap.pdf) for the package used to generate the following plot.  
+
 ```
 install.packages("treemap")    ## run this just once
 library(treemap)
