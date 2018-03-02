@@ -69,9 +69,10 @@ alldata <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master
 
 > Hint: remember how to execute the code? Just highlight the text you want to use, rather than clicking the "Run" button. In fact, you don't even need to highlight everything -  you can execute code line by line provided that your cursor is on the line you want to execute, then you just hit `command + enter` (for a Mac).  
 
-Did it work? You should see a couple of things happen: 
-- A new tab should appear in the top of your **Code Editor** window (this is the new `data.frame` (for the time being, think of it as R's name for a spreadsheet) which contains all the information you'll need for your plots)
+Did it work? You should see ...  
 - A new item should appear in the **Workspace and History** window (top right of RStudio) which lists this data.frame, named `alldata`.  
+- To view that newly imported dataset click the name of the `alldata` file from that list in your **Workspace and History** window. A new tab should appear in the top of your **Code Editor** window (this is the new `data.frame` (for the time being, think of it as R's name for a spreadsheet) which contains all the information you'll need for your plots)
+ 
 > Hint: if you close that tab in your **Code Editor** window, you can always open it back up by clicking on the name of the object in the **Workspace and History** window.  
 
 Check out the data.frame - what kind of information is in it? You can scroll up and down in that window just like in any old spreadsheet. However, you can't type in any of the cells. You'd have to manipulate the information in the data.frame by entering information into the **Code Editor** (or **R Console**) first. That's a big difference between using something like Microsoft Excel or Google Sheets - you don't edit R objects by clicking _on them_; you edit R objects by typing specific commands _to them_. Don't worry - you won't have to edit anything this time!  
