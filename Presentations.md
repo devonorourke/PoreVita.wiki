@@ -19,13 +19,12 @@
 
 
 
-# Another round of DNA quantification and cleanup; pooling samples in equimolar fashion  
-
-# Library completion with Nanopore's **RPM** motor protein adapter, plus remaining items (**LB**, **SQB**, etc.)  
+# Not shown...
+- Another round of DNA quantification and cleanup; pooling samples in equimolar fashion  
+- Library completion with Nanopore's **RPM** motor protein adapter, plus remaining items (**LB**, **SQB**, etc.)  
 
 # MinION sequencing  
-https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/lastFC-0min.PNG
-BOO!
-https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/class_minion.jpg
+<img src="https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/class_minion.jpg" width="400" height="300"> <img src="https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/lastFC-0min.PNG" width="400" height="300">
 
 # Data Analysis  
+<img src="https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/phylaplot_basic.png" width="700" height="300"> <img src="https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/Remy_Donut_By_Phyla.png" width="400" height="300">
