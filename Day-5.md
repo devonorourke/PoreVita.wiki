@@ -81,5 +81,3 @@ treemap(alldata,
 Personally I don't like this specific output. Too messy; including labels makes it more confusing. I'd avoid this one, but wanted to show you how to build it.  
 
 ![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/treemap_PhylumByClass.png)  
-
-## 
