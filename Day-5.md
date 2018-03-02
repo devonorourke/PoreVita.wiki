@@ -76,7 +76,8 @@ treemap(alldata,
         fontsize.legend = 8,
         title = "Proportion of taxonomic Family of microbes detected by \nNanopore sequencing, grouped by taxonomic Phyla",
         title.legend = "Taxonomic Family",
-        fontsize.labels = 0) ```
+        fontsize.labels = 0) 
+```
 
 Personally I don't like this specific output. Too messy; including labels makes it more confusing. I'd avoid this one, but wanted to show you how to build it.  
 
