@@ -15,6 +15,8 @@ alldata <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master
 
 Pots below are accompanied by code used to generate them. Happy coding!  
 
+# Course-wide Barplots 
+
 ## Dog Breed by Taxonomic Class 
 
 This example follows the same basic code outlined in the earlier tutorial, but expands on a few bits of code to enhance the figure.  
@@ -53,7 +55,53 @@ bp + geom_bar(aes(fill = Family),colour="black") +
 
 ![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/tissueType_by_taxFamily.png)
 
-## Treemap
+# Variable-specific donut plots
+
+## Just one donut
+A donut plot is just another way to visualize a barplot, so this is simply a different visualization of the same kind of data as above. However, we're going to add a new layer into the mix - plotting only a subset of the data that we define. In the following example we'll identify the taxonomic identities present in just a single dog (`Remy`). Rather than plotting it as a bar, we'll look at the values as a donut plot.  
+
+Pay careful attention to what is copied and pasted in that first line of code - if you substitute `Remy` with another dog, **be aware that R is case-sensitive**; just copy and paste the value you want from the data.frame itself. The `subset` command in the first line of code draws all rows that contain "Remy" in the `dogID` variable and creates a new data.frame called `RemyData` - click on that in your **Environment and History** console to check it out.  
+
+```
+alldata$counts <- 1
+RemyData <- subset(alldata, dogID == "Remy")
+
+ggplot(RemyData, aes(x = dogID, y = counts, fill=Phylum))+
+  geom_bar(stat="identity", width = 0.4) +
+  coord_polar(theta = "y") +
+  labs(fill="Taxonomy Phyla",
+       title = "Proportion of microbial Phyla observed \nfor (dog) Remy's gums") +
+  theme(axis.ticks=element_blank(),
+        axis.text=element_blank(),
+        axis.title=element_blank(),
+        panel.grid=element_blank(),
+        panel.border=element_blank(),
+        axis.title.x=element_blank(),
+        axis.title.y=element_blank(),
+        )
+```
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/Remy_Donut_By_Phyla.png)
+
+A few points about the above code: 
+- We're adding a new field - `counts` - to keep coerce this qualitative data into quantitative data. We're just appending a "count" of `1` to scale the area size equal to the number of observations at a given taxonomic level 
+- you can change the dog of interest by substituting `Remy` with whatever dog you want 
+- you can change the independent variable itself by substituting the `dogID` with another variable  
+- you can change the taxonomic level analyzed by substituting the `fill=Phylum` portion of the first line of the plotting portion of the code
+- you can  the size of the hole by making the `width` value bigger (smaller hole) or larger (larger hole)  
+
+
+## Lots of donuts!  
+
+What if you wanted to show a bunch of individual plots all at once. Similar to the plot above where we showed just the data for one dog, but perhaps you want to show how the donuts contents differ between dogs? It would basically be doing the barplot from the very first example, but in donut form. We can do it using a term called `facet` within ggplot - here's how:  
+
+```
+s
+```
+
+---
+
+# Treemaps
 
 Treemaps are similar to pie charts in that the area of the object is divided by some quantity. In the case of our dataset, the number of observations of a particular taxonomic level is what's being counted, so the more of that kind of taxonomic level, the larger the area that is represented in the plot. Unlike pie charts, you can next levels of taxonomy and scale those boxes accordingly; thus you can represent and compare multiple levels of taxonomy in a single chart. See [this link](https://cran.r-project.org/web/packages/treemap/treemap.pdf) for the package used to generate the following plot.  
 
