@@ -63,13 +63,23 @@ This kind of data visualization can be really useful when you have nested data l
 install.packages("treemap")    ## run this just once
 library(treemap)
 
+tol21rainbow= c("#771155", "#AA4488", "#CC99BB", "#114477", "#4477AA", "#77AADD", "#117777", "#44AAAA", "#77CCCC", "#117744", "#44AA77", "#88CCAA", "#777711", "#AAAA44", "#DDDD77", "#774411", "#AA7744", "#DDAA77", "#771122", "#AA4455", "#DD7788")
+
 alldata$counts <- 1   # add quantity for Treemap to count
 
 treemap(alldata,
-        index=c("Phylum","Family"),
+        index=c("Family", "Phylum"),
         vSize="counts",
         type="index",
-        palette = tol21rainbow)  
-```
+        palette = tol21rainbow,
+        position.legend = "right",
+        fontsize.legend = 8,
+        title = "Proportion of taxonomic Family of microbes detected by \nNanopore sequencing, grouped by taxonomic Phyla",
+        title.legend = "Taxonomic Family",
+        fontsize.labels = 0) ```
+
+Personally I don't like this specific output. Too messy; including labels makes it more confusing. I'd avoid this one, but wanted to show you how to build it.  
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/treemap_PhylumByClass.png)  
 
 ## 
