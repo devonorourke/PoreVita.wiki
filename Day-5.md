@@ -15,13 +15,43 @@ alldata <- fread('https://raw.githubusercontent.com/devonorourke/PoreVita/master
 
 Pots below are accompanied by code used to generate them. Happy coding!  
 
-## Dog Breed by Taxonomic Class
+## Dog Breed by Taxonomic Class 
+
+This example follows the same basic code outlined in the earlier tutorial, but expands on a few bits of code to enhance the figure.  
+- We've added a black outline to help distinguish between the unique taxonomic Classes within each bar  
+- We've added x and y-axis labels, a legend label, and a title  
+
+As before, you can analyze any taxonomic level by replacing the `fill = Class` value in the code (below) with any other level (`Phylum`, `Order`, `Family`, `Genus`, or `Species`). Beware that beyond the `Order` level the number of unique taxonomic classes gets really big. You can turn off showing the legend entirely to make the plot work out (I'll show you that in the next example). Likewise, you can investigate a different independent variable like `TissueType` or `Location` instead of `dogID` too (I'll do that in the next example also).  
+
 ```
-bp <- ggplot(alldata, aes(Dog))
-bp + geom_bar(aes(fill = Phylum))
+bp <- ggplot(alldata, aes(dogID))
+bp + geom_bar(aes(fill = Class),colour="black") +
+  labs(x = "Name of Dog",
+       y = "Number of Observations",
+       title = "Taxonomic Class Abundance Observed across all \nSamples Detected by Nanopore Sequencing",
+       fill = "Taxonomic Class") +
+  theme(legend.position = "bottom")
+```  
+
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/dogID_by_taxClass.png)
+
+
+## Tissue Type by taxonomic Family  
+As mentioned above, we can analyze something other than the `dogID` by replacing the `aes(dogID)` term with a different independent variable. In addition, we can focus our taxonomic level to something other than `Class` by substituting in a different taxonomic level. We'll do both things here, focusing on how the tissue type influences the various Family-level taxons we observe. Because there are **a lot** of unique Family taxonomic names in the plot (21!), we're going to substitute the default color scheme used with a palette that is better for such a complex visualization (that's the `scale_fill_manual` command; if you're wondering how we selected those specific colors, the very first line of the code with all the funny looking number/letter combinations are specifying the exact colors we want in our palette.  
+
+```
+tol21rainbow= c("#771155", "#AA4488", "#CC99BB", "#114477", "#4477AA", "#77AADD", "#117777", "#44AAAA", "#77CCCC", "#117744", "#44AA77", "#88CCAA", "#777711", "#AAAA44", "#DDDD77", "#774411", "#AA7744", "#DDAA77", "#771122", "#AA4455", "#DD7788")
+bp <- ggplot(alldata, aes(TissueType))
+bp + geom_bar(aes(fill = Family),colour="black") +
+  labs(x = "Name of Dog",
+       y = "Number of Observations",
+       title = "Taxonomic Family Abundance Observed across all \nTissue Samples Detected by Nanopore Sequencing",
+       fill = "Taxonomic Family") +
+  theme(legend.position = "bottom") +
+  scale_fill_manual(values=tol21rainbow)
 ```
 
-## TissueType Plot
+![](https://raw.githubusercontent.com/devonorourke/PoreVita/master/images/tissueType_by_taxFamily.png)
 
 ## Treemap
 
