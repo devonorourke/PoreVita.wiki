@@ -23,4 +23,18 @@ bp + geom_bar(aes(fill = Phylum))
 
 ## TissueType Plot
 
+## Treemap
+
+```
+install.packages("treemap")    ## run this just once
+library(treemap)
+
+alldata$counts <- 1   # add quantity for Treemap to count
+
+treemap(alldata,
+        index=c("Phylum","Class"),
+        vSize="counts",
+        type="index")   
+```
+
 ## 
