@@ -32,7 +32,7 @@ Assign taxonomy using database
 usearch10 -sintax all.fastq -db rdp_16s.udb -tabbedout allreads.sintax -strand both -sintax_cutoff 0.75
 ```
 
-- convert output to OTUtable
+Convert output to OTUtable
 ```
 usearch -sintax_summary sintax.txt -otutabin otutab.txt -output phylum_summary.txt -rank p
 ```
