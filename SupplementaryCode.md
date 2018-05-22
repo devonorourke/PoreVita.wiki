@@ -2,11 +2,40 @@
 
 ## From MinION raw sequence data to demultiplexed .fastq files:
 ```
+read_fast5_basecaller.py \
+--worker_threads 1 \
+--input /mnt/lustre/macmaneslab/devon/poreVita/fast5s \
+--recursive \
+--save_path /mnt/lustre/macmaneslab/devon/poreVita/ \
+--reads_per_fastq_batch 0 \
+--files_per_batch_folder 0 \
+--flowcell FLO-MIN106 \
+--kit SQK-RAB201 \
+--barcoding \
+--output_format fastq
 ```
+This produces output `workspace` directory with individual barcode subdirectories. For preliminary analysis all barcoded samples were concatenated into `all.fastq`.
 
 ## Assigning taxonomic identity via SINTAX:  
+Started by downloading `USEARCH` software to assign taxonomy to sequences from site (drive5.com). Then chose reference database: multiple options available [from site](https://www.drive5.com/usearch/manual/sintax_downloads.html); we're going to be using [sintax](https://www.drive5.com/usearch/manual/cmd_sintax.html)
 ```
+wget https://www.drive5.com/sintax/rdp_16s_v16_sp.fa.gz
+gzip -d rdp_16s_v16_sp.fa.gz
 ```
+Next - make reference database using 16S RDP fasta file
+```
+usearch10 -makeudb_sintax rdp_16s_v16_sp.fa -output rdp_16s.udb
+```
+
+Assign taxonomy using database
+```
+usearch10 -sintax all.fastq -db rdp_16s.udb -tabbedout allreads.sintax -strand both -sintax_cutoff 0.75
+```
+
+- convert output to OTUtable
+```
+usearch -sintax_summary sintax.txt -otutabin otutab.txt -output phylum_summary.txt -rank p
+
 
 ## From SINTAX tabbed output to R data-frame:  
 ```
