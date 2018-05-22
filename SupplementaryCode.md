@@ -35,7 +35,7 @@ usearch10 -sintax all.fastq -db rdp_16s.udb -tabbedout allreads.sintax -strand b
 - convert output to OTUtable
 ```
 usearch -sintax_summary sintax.txt -otutabin otutab.txt -output phylum_summary.txt -rank p
-
+```
 
 ## From SINTAX tabbed output to R data-frame:  
 ```
